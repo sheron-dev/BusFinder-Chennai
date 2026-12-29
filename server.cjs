@@ -7,7 +7,7 @@ const { Readable } = require('node:stream');
 const path = require('node:path');
 const fs = require('node:fs');
 
-const PORT = Number(process.env.API_PORT || 3001);
+const PORT = Number(process.env.PORT || process.env.API_PORT || 3001);
 const ZIP_PATH = path.join(__dirname, 'mtc-gtfs.zip');
 const app = express();
 let dataset = null;
@@ -1220,7 +1220,7 @@ loadDataset()
     console.log('Dataset loaded successfully.');
     console.log(`Routes: ${loaded.routeRecordCount}; stops: ${loaded.stopRecordCount}; trips: ${loaded.tripRecordCount}`);
     console.log(`Stop-time rows: ${loaded.stopTimeRows}; indexed: ${loaded.indexedStopTimeCount}; skipped: ${loaded.skippedStopTimeRows}`);
-    app.listen(PORT, () => {
+    app.listen(PORT, '0.0.0.0', () => {
       console.log(`Chennai Bus Finder API listening at http://localhost:${PORT}`);
       console.log(`Health check: http://localhost:${PORT}/api/health`);
     });
